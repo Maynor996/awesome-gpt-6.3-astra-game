@@ -27,6 +27,7 @@ import hashlib
 import base64
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
