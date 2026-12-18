@@ -24,6 +24,8 @@
 
 游戏文件位于 [`games/`](games/) 目录（`g001.html` ~ `g143.html`），全部为自包含单文件，无任何外部 CDN/资源依赖。
 
+> 🤖 **每日自动收录**：本仓库配置了 GitHub Actions（`auto-collect.yml`），每天北京时间 00:00 自动搜索 GitHub 上新增的 Astra 单文件 HTML 游戏，去重筛选后追加到游戏库并重建门户页，无需人工干预。也可在 Actions 页面手动触发。收录逻辑见 [`scripts/collect_games.py`](scripts/collect_games.py)。
+
 ---
 
 ## 📚 提示词总库（45 个仓库重组）
