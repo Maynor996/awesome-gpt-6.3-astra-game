@@ -487,6 +487,149 @@ npx skills add flowith-ai/awesome-gpt-6.3-astra
 | 250 | [Mermaid Lagoon（人鱼泻湖）](https://www.astrocade.com/games/mermaid-lagoon/01MA0AAR5F1BPJF158K6EKBQ9A) | 海洋、3D、Meshy | VibeCreAI | [原帖](https://x.com/VibeCreAI/status/2133417333011911070) |
 | 251 | [Purrsuit（两分钟摸猫）](https://purrsuit.danieldafoe.com) | 猫咪、休闲、联机 | Daniel R. Dafoe | [原帖](https://x.com/danieldafoe/status/2133366305134940610) |
 
+
+### 🆕 补充收集（来自其他 Astra 游戏清单）
+
+> 从 ummydev、JackChen-me 等同类清单补充收集 **135 款**新游戏（已与上方去重），同样为 GPT-6.3 Astra 制作并附原帖出处。
+
+| # | 游戏 | 作者 | Astra 出处 |
+|---:|---|---|---|
+| 1 | [Tokyo Subway Simulator](https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/) | Nameiseuforico | [原帖](https://x.com/Nameiseuforico/status/2131607966805823801) |
+| 2 | [Breakwater](https://rezait00.github.io/breakwater/) | RezAIT00 | [原帖](https://x.com/RezAIT00/status/2131490871396663501) |
+| 3 | [Guizang Isle](https://guizang-isle.op7418.chatgpt.site/) | 歸藏 (Guizang) | [原帖](https://x.com/op7418/status/2131590027503436112) |
+| 4 | [Jeep Pass](https://starknightt.github.io/jeep-pass/) | Prasenjit | [原帖](https://x.com/prasenx/status/2131745326801498354) |
+| 5 | [Pocket Atlas](https://pocketatlas.vercel.app/) | yorkeccak | [原帖](https://x.com/yorkeccak/status/2131731409853370508) |
+| 6 | [Pocket QB](https://pocket-qb-game.weathered-boat-4f14.workers.dev/) | alexbbritton22 | [原帖](https://x.com/alexbbritton22/status/2131802898938102259) |
+| 7 | [Skybreak](https://millzach.github.io/skybreak/) | ZryMiller | [原帖](https://x.com/ZryMiller/status/2131918853018144772) |
+| 8 | [SKYRIFT: Sky City Racing](https://www.astrocade.com/s/KcKHjOFiUR) | canadiangamer123 | [原帖](https://x.com/PlayAstrocade/status/2131795096723206491) |
+| 9 | [Startup Kid](https://startupkid.space.fast/) | Dave Martin | [原帖](https://x.com/itsdavemartin/status/2131731302869336080) |
+| 10 | [Caldera Quay](https://caldera-quay.tokyoaivisuals.club/) | KanaWorks_AI | [原帖](https://x.com/KanaWorks_AI/status/2131642861619917060) |
+| 11 | [SKYRIFT](https://skyrift.lucian-sw-kim.chatgpt.site/) | lucian__03 | [原帖](https://x.com/lucian__03/status/2131674140650426604) |
+| 12 | [BREAK](https://action-3d.cheekygleam4096.chatgpt.site/) | ice_n_game | [原帖](https://x.com/ice_n_game/status/2131776728871887106) |
+| 13 | [SHIFTFORGE](https://mechabot.pplx.app/) | Aravind Srinivas | [原帖](https://x.com/AravSrinivas/status/2131850007171244512) |
+| 14 | [Sora · Dream Flight](https://sora.fayazahmed.com/) | fayazara | [原帖](https://x.com/fayazara/status/2131825089796825113) |
+| 15 | [Breakwater: Skyfall](https://breakwater-zakc58.rive.to/) | Guido Rosso | [原帖](https://x.com/guidorosso/status/2131833286834245657) |
+| 16 | [Starfall Vale](https://patch.gg/rehan/starfall-vale) | rehan_shei | [原帖](https://x.com/rehan_shei/status/2131525096200437919) |
+| 17 | [Back Door](https://www.spawn.co/@25th/back-door/play) | 25THPRMR | [原帖](https://x.com/25THPRMR/status/2131526072986460421) |
+| 18 | [Afterburn · Rocket Racing](https://afterburn-racing.vercel.app/) | akshdeeps_001 | [原帖](https://x.com/akshdeeps_001/status/2131787642203451597) |
+| 19 | [CRASHOUT](https://spawn.co/@ministryovtrvth/crashout) | MinistryOvTrvth | [原帖](https://x.com/MinistryOvTrvth/status/2131900230790775258) |
+| 20 | [Microduck Goal](https://microduck-goal.vercel.app/) | galaad_neau | [原帖](https://x.com/galaad_neau/status/2131606732275073333) |
+| 21 | [Koharu Village](https://playkoharu.online/) | Paarangat | [原帖](https://x.com/jimohuoshan/status/2131635897103970778) |
+| 22 | [EasyGolf 3D](https://www.easygolf3d.com/) | teovito | [原帖](https://x.com/teovito/status/2131663447129829818) |
+| 23 | [Patrol: Autumn Flight](https://patrol-autumn-flight.pages.dev/) | dragono64v | [原帖](https://x.com/dragono64v/status/2131658169990746173) |
+| 24 | [Unleash the Avatar](https://unleash-the-avatar.vm3.chatgpt.site/) | Varun Mayya | [原帖](https://x.com/waiting4_asi/status/2131851833543180320) |
+| 25 | [Afterlight and Torii](https://afterlight-and-torii.jack07240618.chatgpt.site/) | jackQwe0724 | [原帖](https://x.com/jackQwe0724/status/2131800456435552457) |
+| 26 | [The Silent Ward](https://silent-ward-404.ryofuu333.chatgpt.site/) | rrr1250962 | [原帖](https://x.com/rrr1250962/status/2131775608896336001) |
+| 27 | [Wildrush Bahia Sol](https://wildrush-bahia-sol.peachy-dune-2958.chatgpt.site/) | SinaninhoPawmi | [原帖](https://x.com/SinaninhoPawmi/status/2131781946824888367) |
+| 28 | [Astra 6.3 3D Worlds](https://astra63-3d-worlds.midori-tatsuta.workers.dev/) | Midori Tatsuta | 声明见来源仓库 |
+| 29 | [Bellmore](https://games.tslop.org/bellmore/) | Theo | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 30 | [Breakwater: The Pelagos Campaign](https://breakwater-campaign.jay-2fd.workers.dev/) | jay-2fd | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 31 | [Dino Run](https://cllassroom.app/) | anatoli_o | [原帖](https://x.com/anatoli_o/status/2131902565675884678) |
+| 32 | [FROSTLINE](https://ai-game-king-98.rocky-star-8859.chatgpt.site/frost.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 33 | [Kuroshio Grand Tank](https://kuroshio-aquarium.midori-tatsuta.workers.dev/) | midori_tatsuta | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 34 | [RIFTCROWN](https://ai-game-king-98.rocky-star-8859.chatgpt.site/crowns.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 35 | [SlopQWOP](https://games.tslop.org/slopqwop/) | Theo | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 36 | [SUNBREAK](https://ai-game-king-98.rocky-star-8859.chatgpt.site/sunbreak.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 37 | [Sunbreak Ultra](https://sunbreak-arcade.jay-2fd.workers.dev/ultra/) | jay-2fd | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 38 | [Sunwake](https://sunwake.sixfingerpunch.com/) | Richard Davey | [原帖](https://x.com/jev_chat/status/2131549854115811765) |
+| 39 | [Throne of Cinders](https://ai-game-king-98.rocky-star-8859.chatgpt.site/throne.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 40 | [Uno com Escada](https://viktorkav.com.br/apoio/uno-com-escada/fable/) | ViktorKav | [原帖](https://x.com/ViktorKav/status/2122647483281015155) |
+| 41 | [剑引星河](https://ai-game-king-98.rocky-star-8859.chatgpt.site/xinghe.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 42 | [抱抱菜园](https://ai-game-king-98.rocky-star-8859.chatgpt.site/garden.html) | AI游戏大王 | [原帖](https://x.com/BystAnd3rs/status/2131771316634046948) |
+| 43 | [Storm Passage, a Boat Game in a Storm](https://storm-passage.pages.dev) | goldtooth.exe | [原帖](https://x.com/0xGoldTooth/status/2132183321002029304) |
+| 44 | [Spider-Man Game in the Spider-Verse Style](https://swingverse.app) | Jake Fitzgerald | [原帖](https://x.com/earthtojake/status/2131870709098107222) |
+| 45 | [Retraites Géantes, a Satirical Pension Game](https://vincentflibustier.com/retraitesgeantes/) | Vincent Flibustier 👽 | [原帖](https://x.com/vinceflibustier/status/2132208081438163182) |
+| 46 | [Aegis, an Iron Man-Style 3D Game](https://aegis.mnimiy.com/) | Mnimiy | [原帖](https://x.com/Mnilax/status/2132578313331941823) |
+| 47 | [Flappy syumai 3D, Made Before Bed](https://flappy3d.syum.ai/) | syumai | [原帖](https://x.com/__syumai/status/2132171565714604428) |
+| 48 | [High Steel, Destruction in 1928 New York](https://high-steel.openai.chatgpt.site) | eric provencher | [原帖](https://x.com/pvncher/status/2132910079196426255) |
+| 49 | [Vacuum Up Akihabara, a Browser Game Demo](https://akiba-vacuum.haizai-info.workers.dev/) | 廃材🧱ʰªⁱᶻªⁱ | [原帖](https://x.com/haiz_ai/status/2132124044703273370) |
+| 50 | [Boores, a Roguelike with Original Characters](https://boos.quest/boores) | BOOTOSHI 👑 | [原帖](https://x.com/KingBootoshi/status/2131933175576428966) |
+| 51 | [Kestrel, a Spider-Man-Style Browser Game](https://kestrel-open-skies.kestrelstudios.workers.dev/) | Shazeb | [原帖](https://x.com/16_shazeb/status/2133292838419148951) |
+| 52 | [Vesper: Beyond the Reach, a Space Exploration Game](https://vesper-beyond-the-reach.filipe.chatgpt.site/) | Filipe Almeida | [原帖](https://x.com/filipe_almeida/status/2131819558705262653) |
+| 53 | [Vector Wake, a Multiplayer Fighter Jet Game](https://vector-wake.vercel.app/) | wyfi | [原帖](https://x.com/wyyfi/status/2133065937825955888) |
+| 54 | [Supervillain Game with a Destructible City](https://supervillain.up.railway.app/) | Gabe Kauffman | [原帖](https://x.com/Gabe_Kauffman/status/2132222678937358841) |
+| 55 | [Path of Emi, Bring Back the Stars](https://path-of-emi.jmica.chatgpt.site/) | Jarod Mica | [原帖](https://x.com/Jarods_Journey/status/2133512171388850348) |
+| 56 | [Ki Rush: Battle for Namek, a Dragon Ball Z Side-Scroller](https://kirush.netlify.app/) | Mysterymoses | [原帖](https://x.com/Mysterymoses/status/2131607225030541595) |
+| 57 | [Canton Rush, a Rainy-Night Guangzhou Runner](https://canton-rush-zh.zhongzy9712.chatgpt.site/) | 麻酱AI实验室 | [原帖](https://x.com/zhongying14/status/2133184405212410063) |
+| 58 | [Black Hollow, a Werewolf Game](https://black-hollow.exactscout16384.chatgpt.site/) | DAD | [原帖](https://x.com/dad_was_here/status/2133153540507844974) |
+| 59 | [Voltitan, a Growing Electric Kaiju Game](https://voltitan-arcade.kenyax.chatgpt.site/) | signi | [原帖](https://x.com/signi0x/status/2132752287269626345) |
+| 60 | [Sunset Run, a GTA-Style Game Starring the Author's Dad](https://playsunsetrun.com/) | Divij | [原帖](https://x.com/divijshrivastav/status/2133567297822622093) |
+| 61 | [The Binding of Tpot, a Teapot Shopping Roguelike](https://the-binding-of-tpot.br11k.dev/) | Nikolay Konovalov | [原帖](https://x.com/br11k_dev/status/2133420382170268034) |
+| 62 | [No Flat Ground, an Urban Downhill Bike Racing Sim](https://split82.itch.io/no-flat-ground) | Jan “Split” Ilavsky | [原帖](https://x.com/Split82/status/2133258388536701074) |
+| 63 | [Fayfa Rush, a Mountain Racing Game in Saudi Arabia](https://fayfa-rush.n200n.chatgpt.site) | نواف / Nawaf | [原帖](https://x.com/NawafAi_/status/2132919590774816879) |
+| 64 | [Hell Yeah! Knights on Bikes, a Racing Game](https://playertwo.plus/game/hell-yeah-knights-on-bikes) | The Dude | [原帖](https://x.com/TheDudee/status/2132581322409538003) |
+| 65 | [Open-World Racing on Dubai Roads](https://racing.sideprojects.fun) | Anurag Bhagsain | [原帖](https://x.com/abhagsain/status/2131659049246581024) |
+| 66 | [Hell Rally, a Heavy Metal Racing Game](https://hellrally-by-jav.vercel.app/) | Jav | [原帖](https://x.com/javpixel_art/status/2132507591414554981) |
+| 67 | [Tidewall, a Speedboat Game on a Wall of Water](https://bench-portal.pages.dev/games/tidewall-astra63/) | Alexey Fateev | [原帖](https://x.com/superalesha/status/2132651330653372839) |
+| 68 | [Nordschleife Time Attack, a Racing Simulator](https://nordschleife-time-attack.davidiach.chatgpt.site/) | David Iach | [原帖](https://x.com/davidiach/status/2132185828801552811) |
+| 69 | [Kirino GoKart, a Browser Kart Racing Game](https://gokart.kirinoloot.com/) | RomanXXX | [原帖](https://x.com/Roman88XXX/status/2133500358836019324) |
+| 70 | [Midnight Run, a Cyberpunk Driving Game in Bangkok](https://midnigh-game.up.railway.app/) | seft | [原帖](https://x.com/seftsaint/status/2133460542237073458) |
+| 71 | [World in Reverse, a Bridge-Rewinding Racing Game](https://bench-portal.pages.dev/games/world-in-reverse-astra63/) | Alexey Fateev | [原帖](https://x.com/superalesha/status/2132584623146447236) |
+| 72 | [Gridhour, a Multiplayer Open-World Racer](https://gridhour.gg/?v=1) | aryan / 🐂 | [原帖](https://x.com/_0xaryan/status/2131764358275604868) |
+| 73 | [Nordring, a Circuit Racing Game](https://racer.polyworld.workers.dev/?circuit=spa) | - | 声明见来源仓库 |
+| 74 | [Aurora 5, a Vibe Coded Driving Game](https://thefuturrjfhejh.github.io/aurora-atelier/?v=52) | Happy Albert | [原帖](https://x.com/SadAlbert10/status/2133508947982303716) |
+| 75 | [Maximum Suspension, an Off-Road Driving Game](https://www.echohive.ai/experiments/maximum-suspension) | echo.hive | [原帖](https://x.com/hive_echo/status/2133152154059690020) |
+| 76 | [Grow Race 3D, a Highway Racing Game on Remix](https://remix.gg/g/grow-race-3d) | abbamusa | [原帖](https://x.com/Ibrahim68824060/status/2133555906260406342) |
+| 77 | [NVDA Rush: Racing on Nvidia's Stock Chart](https://nvda-rush.yonggang-ren.chatgpt.site/) | Sloemars | [原帖](https://x.com/sloemars/status/2131762020999385568) |
+| 78 | [Tesla Roadster 2 Racing Demo](https://race.aicando.xyz/) | Gantrol | [原帖](https://x.com/gantrols/status/2132048950534582416) |
+| 79 | [Linha de Maré, an Arcade Racer Made on a Phone](https://linha-de-mare-arcade.hycept.chatgpt.site) | Hyce 🇵🇹🇩🇪🇪🇺 | [原帖](https://x.com/HyCe/status/2132043067167322511) |
+| 80 | [Nightline Zero Sprint, a Midnight Highway Bike Race](https://nightline-zero-sprint.loyalball65.chatgpt.site) | Anjingheng | [原帖](https://x.com/jinghengAn/status/2133010329475088799) |
+| 81 | [Travel Pakistan, a Road Trip Game](https://travelpk.qgames.app/) | Qaiser Mehmood | [原帖](https://x.com/qaisertri/status/2132971420305277041) |
+| 82 | [Wrally, a Costa Brava Rally Game](https://wrally.vercel.app/) | Fran Bosquet | [原帖](https://x.com/frbosquet/status/2132952265174475033) |
+| 83 | [Fishing Boat Through a Night Storm](https://starknightt.github.io/storm-run) | Prasenjit | [原帖](https://x.com/prasenx/status/2131815679796052441) |
+| 84 | [Rubcraft, a Prettier Minecraft-Style Game](https://lazyluigi.github.io/Rubcraft/) | Lazy Luigy | [原帖](https://x.com/theLazyLuigi/status/2132220618103992455) |
+| 85 | [Tenochtitlan, an Eagle Flight Over the Aztec City](https://nim442.github.io/cdmx-eagle/) | nim | [原帖](https://x.com/eminimnim/status/2132952592451829777) |
+| 86 | [Smoov, a Mining Town Life Sim](https://slop.cc/smoov) | bone | [原帖](https://x.com/boneGPT/status/2132173400059564392) |
+| 87 | [Summit Valley: A Ski Resort Tycoon](https://summit-valley.vercel.app/) | Nat Eliason | [原帖](https://x.com/nateliason/status/2131740942574973122) |
+| 88 | [Flight Game with Your Phone as the Stick](https://typegpu-kit-slipstream.vercel.app/) | Konrad Reczko | [原帖](https://x.com/reczko_konrad/status/2131610510432842090) |
+| 89 | [Selene, a Lunar Lander Game](https://games.melihkarakelle.com/selene/) | Melih Karakelle | [原帖](https://x.com/MelihKarakelle/status/2132017797848809979) |
+| 90 | [A Cozy Capybara Game in a Japanese Seaside Town](https://palcade.ai/worlds/21e824b0-25ac-4140-b78e-b2e0c53b3fba) | Justine Moore | [原帖](https://x.com/venturetwins/status/2133280621531365417) |
+| 91 | [Osaka After Rain, a First-Person Night Walk](https://osaka-after-rain.vercel.app) | Alfin | [原帖](https://x.com/AlfinCodes/status/2133184252644913433) |
+| 92 | [Far Orbit, a Browser Space Sandbox](https://leolemon777.github.io/far-orbit/) | LeoChenX | [原帖](https://x.com/leo114119/status/2131633900615250043) |
+| 93 | [FROSTLINE 07, a Walkable Polar Spaceport](https://frostline-07-polar-port.netlify.app/) | れんの実験メモ | [原帖](https://x.com/ren_gamebits/status/2133299064997556664) |
+| 94 | [Higashiyama at Blue Hour, a Walk Through Kyoto After Rain](https://alive-einstein.github.io/higashiyama-blue-hour/) | Alive Einstein | [原帖](https://x.com/alive_einstein/status/2133567918260863244) |
+| 95 | [Ash in Shibuya, a Night Walk Through Tokyo](https://ash-in-shibuya.vercel.app/) | Ash_creates | [原帖](https://x.com/Ash700461187134/status/2133539521224692088) |
+| 96 | [Fortsembly, a Fortnite-Style Game in Assembly](https://fortsembly.a-miro.com/) | Amiro | [原帖](https://x.com/Amirobtw/status/2132180111092769076) |
+| 97 | [DeGods Multiplayer FPS in the Browser](https://pastagotsauce.com) | Pasta | [原帖](https://x.com/pastagotsauce/status/2132291168033714448) |
+| 98 | [SKYFRAY, a Browser Battle Royale with Building](https://seeconever.github.io/skyfray/) | seeconvm | [原帖](https://x.com/seeconvm/status/2132898522810790376) |
+| 99 | [Redshift '96, a '90s-Style FPS on Mars](https://app.thinklet.io/t/redshift-96-317189) | Christopher J. DiMarco | [原帖](https://x.com/chrisjdimarco/status/2131955922134253886) |
+| 100 | [Sky of Iron, a Fighter and Tank Battle Game](https://sky-of-iron.wallas.dev) | Wallas | [原帖](https://x.com/notwallas/status/2133067863829180924) |
+| 101 | [Sunfall: Curse of the Nile, a Tomb Shooter](https://sunfall-curse-of-the-nile.sholzie.chatgpt.site) | Sola Awodiya | [原帖](https://x.com/Solaawodiya/status/2133028621849952687) |
+| 102 | [Kitsune: Path of Spirits, a 3D World in One HTML File](https://kitsune-path-of-spirits.keenporcupine129.chatgpt.site) | Harukjan | [原帖](https://x.com/Haruk9an/status/2132259186822230108) |
+| 103 | [Pengcheng Fuxian Lu, a Shenzhen Xianxia Game](https://lead-feels-p4pec.ship.place/) | Kernel | [原帖](https://x.com/KernelAILab/status/2133157691635941737) |
+| 104 | [GPT Tricky, an SSX Tricky-Style Snowboarding Game](https://gpt-tricky.captions-9844.chatgpt.site) | Julian | [原帖](https://x.com/sirlifehacker/status/2132164049672757512) |
+| 105 | [Pocket QB, a Football Drive Game](https://playpocketqb.com/) | Alex Britton | [原帖](https://x.com/alexbbritton22/status/2131802898938102259) |
+| 106 | [Fallline, a Downhill Mountain Bike Game](https://fallline-9zo.pages.dev/) | BananaOfMercy | [原帖](https://x.com/BananaOfMercy/status/2132060849145819221) |
+| 107 | [Real American Football, a Brutal Madden-Style Game](https://www.spawn.co/@whoami/real-american-football) | BT ! | [原帖](https://x.com/gutterbt/status/2131911501330190362) |
+| 108 | [Powderline, a Snowboard Superpipe Game](https://powderline.island-digital.net) | PixelMind | [原帖](https://x.com/pixelmind0/status/2132916065277763670) |
+| 109 | [Frostline, a 3D SkiFree](https://frostline-ski.vercel.app/) | joao wenzel | [原帖](https://x.com/jay_wooow/status/2133003724390044132) |
+| 110 | [Parallax, a First-Person Parkour Game](https://parallax.dannylimanseta.com/) | Danny Limanseta | [原帖](https://x.com/DannyLimanseta/status/2132134233363873956) |
+| 111 | [Boba Rising Tower, a Roblox Tower Climb](https://www.roblox.com/share?code=a7d3a4c8f2bf4f4d85affca93d8ea0ce&type=ExperienceDetails&stamp=1797395184721) | jason yeh | [原帖](https://x.com/jasonoliver/status/2133055020748947755) |
+| 112 | [Kip, a Platformer Made for a Kid](https://spawn.co/@alphawolf/kip/play) | AlphaWolf | [原帖](https://x.com/AlphaWolfPRMR/status/2132099270639579543) |
+| 113 | [Siege, 10,000 Soldiers in One HTML File](https://sael.net/siege) | Ryan Sael | [原帖](https://x.com/RyanSael/status/2132077682850755055) |
+| 114 | [Scribble Siege, a 2D War Game Where the Better Strategy Wins](https://games.beginnersblog.org/) | Beginnersblog | [原帖](https://x.com/beginnersblog1/status/2133469959506551018) |
+| 115 | [Pixel Tank, a Tower Defense Game](https://ge-mub.com/pixel-tank/) | himakiti | [原帖](https://x.com/himakiti2022/status/2132045907134947578) |
+| 116 | [Puzzle Rooms for the Open Game Jam](https://opengame.io/g/suti97dhmt) | VA | [原帖](https://x.com/vietanhbuilds/status/2131734217952522699) |
+| 117 | [Screwball Scramble, a Digital Version of the Toy](https://screwball-scramble-codex.vercel.app/) | Sebastian Parra | [原帖](https://x.com/Sebastian_Parra/status/2133014668264276474) |
+| 118 | [Anime Fighting Game, First Draft](https://www.astrocade.com/s/qee5OcuxDP) | Alex Michael | [原帖](https://x.com/alexmmmmichael/status/2132511568579747850) |
+| 119 | [GU Unchained, a Fighting Game](https://gu-unchained.vercel.app) | 𝐌𝐀𝐈𝐒𝐎𝐍💀🤙 | [原帖](https://x.com/tMAIS0N/status/2131760428476928465) |
+| 120 | [Tokyo Showcase, Built in Roblox](https://www.roblox.com/games/103428066114188/Tokyo-Showcase) | rplz🐋 | [原帖](https://x.com/rplzrplz/status/2131561585781174766) |
+| 121 | [RMS Titanic, a Walk Around the Ship](https://titanic.polyworld.workers.dev/) | - | 声明见来源仓库 |
+| 122 | [Les Catalan Rooms, a Short Christmas Horror Game](https://catalanrooms.cat/) | Arnau Font | [原帖](https://x.com/senyorfont/status/2132916688987586816) |
+| 123 | [Hushwater, Riding a River Elder Through the Clouds](https://hushwater.chirostudio.xyz/) | Chiro Visuals | [原帖](https://x.com/chirovisuals/status/2133286175762718731) |
+| 124 | [Paper Snow in One Shot](https://k2s1.github.io/paper-snow) | K2S | [原帖](https://x.com/k2sbhai/status/2131773419624796487) |
+| 125 | [LUNE, a First-Person Dream on a SoHo Street](https://dream.hello.cx/) | - | 声明见来源仓库 |
+| 126 | [Lux, a Catholic Game](https://lux.refugia.download) | adrian | [原帖](https://x.com/SipsWithSerra/status/2133038078810054844) |
+| 127 | [Ravenlight Spire, a Small Game Made in a Day](https://ravenlight-spire.terese1993.workers.dev/) | R.Alili | [原帖](https://x.com/R_alilili/status/2131698906891526265) |
+| 128 | [A Casual Game Made in 5 Minutes](https://bespoke-hamster-ce0e77.netlify.app/) | Muskan Khan | [原帖](https://x.com/_muskan_verse/status/2131677914819334306) |
+| 129 | [Mermaid Lagoon, an Underwater World on Astrocade](https://www.astrocade.com/s/OcPQi6P6ly) | VibeCreAI | [原帖](https://x.com/VibeCreAI/status/2133417333011911070) |
+| 130 | [Paws and Alibis, a Cat Chaos Game](https://paws-and-alibis.ouyanghw.chatgpt.site) | 阿哈在折腾 | [原帖](https://x.com/dagehahafo/status/2131946376368214027) |
+| 131 | [Iskele, a Small Web Game](https://iskele.brawnyrhea8193.chatgpt.site/) | Nuri Can Aksu | [原帖](https://x.com/qyphor/status/2131887714186178762) |
+| 132 | [A Science Museum Game for Kids](https://rika.jr-genius.jp/) | フランキー｜AIで学びを遊びに | [原帖](https://x.com/soldier12e21/status/2133524277316211072) |
+| 133 | [Velora, a Short Musical Flight Game](https://velora-vol-musical.pulssart.chatgpt.site) | Adrien Donot | [原帖](https://x.com/pulssart/status/2131755294380159194) |
+| 134 | [Tinybug Hotel, a Bug-Catching Game for Two](https://tinybug-hotel.drybread.studio) | Wei Li | [原帖](https://x.com/lweili/status/2132800475229729253) |
+| 135 | [Christmas Delivery, a Secret Santa Game in Makati](https://alexiscollado.com/christmasdelivery) | alexis 🏸 | [原帖](https://x.com/alexiscollado/status/2133437051395866870) |
+
 ---
 
 ## 来源与免责
