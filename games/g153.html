@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1215" />
+    <title>WETLINE — SS4 Kestrel Forest</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc84f' d='M1 7h6l1 14 6-14h6l1 14 5-14h6l-8 19h-8l-1-10-4 10H3z'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body data-mode="loading">
+    <canvas id="world" aria-label="SS4 Kestrel Forest"></canvas>
+    <svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="wordmark" viewBox="0 0 506 84">
+          <g fill="currentColor" transform="translate(16 2) skewX(-11)">
+            <path d="M0 0H23L27 53 43 0H65L70 53 85 0H108L80 80H54L50 35 35 80H8Z"/>
+            <path d="M112 0H174V18H135V31H170V48H135V62H174V80H112Z"/>
+            <path d="M179 0H246V20H224V80H201V20H179Z"/>
+            <path d="M252 0H275V60H310V80H252Z"/>
+            <path d="M317 0H340V80H317Z"/>
+            <path d="M349 0H373L396 42V0H418V80H395L371 37V80H349Z"/>
+            <path d="M426 0H488V18H449V31H484V48H449V62H488V80H426Z"/>
+          </g>
+        </symbol>
+        <symbol id="chevron" viewBox="0 0 24 24">
+          <path d="M3 4h5l7 8-7 8H3l7-8zM12 4h5l7 8-7 8h-5l7-8z" fill="currentColor"/>
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M2 7h5m5 0h10M2 17h10m5 0h5" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M6 4h6v6H6zm6 10h6v6h-6z" fill="currentColor"/>
+        </symbol>
+        <symbol id="keyboard" viewBox="0 0 24 24">
+          <g stroke="currentColor" stroke-width="1.75" fill="none">
+            <path d="M1.5 5h21v14h-21zM7 15.5h10M4.5 8.5h2m2 0h2m2 0h2m2 0h2M4.5 12h2m2 0h2m2 0h2m2 0h2"/>
+          </g>
+        </symbol>
+        <symbol id="rain" viewBox="0 0 24 24">
+          <path d="M5 14a4 4 0 0 1 .5-8A6 6 0 0 1 17 7a4 4 0 0 1 2 7M9 12l-4 8m9-8-4 8m9-8-4 8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+        </symbol>
+        <symbol id="wiper-symbol" viewBox="0 0 24 24">
+          <path d="M2 7Q12 1 22 7l-3 10Q12 14 5 17zM12 19l-4-9" stroke="currentColor" stroke-width="2" fill="none"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <section id="loading" class="screen" role="status">
+      <svg class="logo" aria-label="WETLINE"><use href="#wordmark"/></svg>
+      <div class="loading-line" role="progressbar" aria-label="Loading SS4"><i id="progress"></i></div>
+      <div id="load-label" class="mono">Loading stage data</div>
+      <button hidden id="retry">Reload</button>
+    </section>
+
+    <section id="title" class="screen menu" hidden>
+      <header class="mast">
+        <span class="crest" aria-hidden="true"></span>
+        <b>Alder Valley MC</b>
+        <span class="divider"></span>
+        <span class="mono">No. 27</span>
+      </header>
+      <div class="hero">
+        <h1><svg class="logo" role="img" aria-label="WETLINE"><use href="#wordmark"/></svg></h1>
+        <h2 class="stage-name"><span class="ss">SS4</span> Kestrel Forest</h2>
+        <nav class="hero-nav" aria-label="Main menu">
+          <button class="primary" id="start">Start <svg><use href="#chevron"/></svg></button>
+          <button id="settings"><svg><use href="#sliders"/></svg>Settings</button>
+          <button id="controls"><svg><use href="#keyboard"/></svg>Controls</button>
+        </nav>
+      </div>
+      <footer class="title-foot mono">
+        <span><strong id="distance"></strong> km</span>
+        <span><svg><use href="#rain"/></svg> Wet asphalt</span>
+        <span>Best <strong id="menu-best"></strong></span>
+      </footer>
+    </section>
+
+    <section id="intro" class="screen" hidden>
+      <video id="launch" playsinline muted preload="auto"
+        aria-label="Car 27 drives away under the start gantry in the rain"></video>
+      <button id="skip"><kbd id="skip-key">Enter</kbd> Skip <svg><use href="#chevron"/></svg></button>
+    </section>
+
+    <section id="hud" class="screen" hidden>
+      <div class="timebox">
+        <div class="time-top"><span class="ss">SS4</span><time id="clock"></time></div>
+        <div id="stage-meter"><i id="progress-stage"></i><b></b><b></b></div>
+        <div class="mono stage-readout"><span id="remaining"></span><span id="penalty"></span></div>
+        <div class="mono" id="split" hidden><span id="split-no"></span><time id="split-value"></time></div>
+      </div>
+      <div id="note">
+        <div class="symbol" aria-hidden="true"><i id="arrow"></i></div>
+        <div class="cue"><strong id="instruction"></strong><div class="mono" id="note-distance"></div></div>
+        <div class="mono" id="following-note" hidden></div>
+      </div>
+      <div id="start-lights" hidden>
+        <div class="lamps"><i></i><i></i><i></i><i></i><i></i></div>
+        <strong id="count"></strong>
+      </div>
+      <div id="callout" hidden></div>
+      <div class="bottom-left">
+        <div id="hint" hidden></div>
+        <div class="status mono">
+          <span><svg><use href="#wiper-symbol"/></svg><span id="wiper"></span></span>
+          <span id="camera"></span>
+          <span id="pause-hint"></span>
+        </div>
+      </div>
+      <div class="speedbox">
+        <div class="speed-row"><b id="gear"></b><b id="speed"></b><span class="mono">km/h</span></div>
+        <div class="tach"><i id="rpm"></i></div>
+        <div class="mono" id="rpm-value"></div>
+      </div>
+    </section>
+
+    <section id="pause" class="screen menu" hidden>
+      <div class="panel narrow">
+        <div class="eyebrow mono">SS4 &nbsp; / &nbsp; Kestrel Forest</div>
+        <h2>Paused</h2>
+        <nav class="stack">
+          <button class="primary" id="resume">Resume <svg><use href="#chevron"/></svg></button>
+          <button id="restart">Restart stage</button>
+          <button id="pause-settings">Settings <svg><use href="#sliders"/></svg></button>
+          <button id="pause-controls">Controls <svg><use href="#keyboard"/></svg></button>
+          <button id="quit">Main menu</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="settings-panel" class="screen menu" hidden>
+      <div class="panel">
+        <div class="eyebrow mono">SS4 &nbsp; / &nbsp; Setup</div>
+        <h2>Settings</h2>
+        <div class="options">
+          <div class="setting">
+            <span>Quality</span>
+            <div role="group" aria-label="Quality">
+              <button data-quality="low">Low</button>
+              <button data-quality="medium">Medium</button>
+              <button data-quality="high">High</button>
+            </div>
+          </div>
+          <label class="setting" for="volume"><span>Volume</span><input id="volume" type="range" min="0" max="100"><output id="v-volume" for="volume"></output></label>
+          <label class="setting" for="sensitivity"><span>Steering sensitivity</span><input id="sensitivity" type="range" min="40" max="160" step="5"><output id="v-sensitivity" for="sensitivity"></output></label>
+          <label class="setting" for="fov"><span>Field of view</span><input id="fov" type="range" min="64" max="92"><output id="v-fov" for="fov"></output></label>
+          <div class="setting">
+            <span>Transmission</span>
+            <div role="group" aria-label="Transmission">
+              <button data-gears="auto">Automatic</button>
+              <button data-gears="manual">Manual</button>
+            </div>
+          </div>
+        </div>
+        <button class="back" id="back-settings">← &nbsp; Back</button>
+      </div>
+    </section>
+
+    <section id="controls-panel" class="screen menu" hidden>
+      <div class="panel">
+        <div class="eyebrow mono">SS4 &nbsp; / &nbsp; Driver briefing</div>
+        <h2>Controls</h2>
+        <table aria-label="Driving controls">
+          <thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+          <tbody>
+            <tr><td>Accelerate</td><td>W &nbsp; / &nbsp; ↑</td><td>RT</td></tr>
+            <tr><td>Brake · hold to reverse</td><td>S &nbsp; / &nbsp; ↓</td><td>LT</td></tr>
+            <tr><td>Steer</td><td>A D &nbsp; / &nbsp; ← →</td><td>Left stick</td></tr>
+            <tr><td>Handbrake</td><td>Space</td><td>A</td></tr>
+            <tr><td>Shift down / up</td><td>Q / E</td><td>LB / RB</td></tr>
+            <tr><td>Auto / manual</td><td>M</td><td>Settings</td></tr>
+            <tr><td>Wiper speed</td><td>F</td><td>X</td></tr>
+            <tr><td>Camera</td><td>C</td><td>Y</td></tr>
+            <tr><td>Reset &nbsp; +5 s</td><td>R</td><td>B</td></tr>
+            <tr><td>Pause</td><td>Esc &nbsp; / &nbsp; P</td><td>Start</td></tr>
+          </tbody>
+        </table>
+        <p class="brief">Lower numbers mean tighter turns. Cross the flying finish at speed, then brake to a stop at the control.</p>
+        <button class="back" id="back-controls">← &nbsp; Back</button>
+      </div>
+    </section>
+
+    <section id="results" class="screen menu" hidden>
+      <div class="panel">
+        <div class="eyebrow mono">SS4 &nbsp; / &nbsp; Kestrel Forest</div>
+        <h2>Stage complete</h2>
+        <div class="result-line"><strong id="finish-time"></strong><b id="record" class="mono"></b></div>
+        <dl id="timing">
+          <div><dt>Average speed</dt><dd id="average-speed"></dd></div>
+          <div id="elapsed-time" hidden><dt>Driving time</dt><dd id="raw-time"></dd></div>
+          <div><dt>Penalties</dt><dd id="total-penalty"></dd></div>
+          <div><dt>Personal best</dt><dd id="best"></dd></div>
+        </dl>
+        <nav class="result-nav">
+          <button class="primary" id="replay">Breakdown replay <svg><use href="#chevron"/></svg></button>
+          <button id="again">Restart stage</button>
+          <button id="results-title">Main menu</button>
+        </nav>
+      </div>
+      <aside id="time-card">
+        <header>
+          <span class="crest" aria-hidden="true"></span>
+          <b>Alder Valley MC</b>
+          <span class="mono">No. 27</span>
+        </header>
+        <img src="/ui/timing-print.webp" alt="" />
+        <div class="card-meter"><i id="card-progress"></i><b></b><b></b></div>
+        <dl>
+          <div><dt>Split 01 <span class="mono" id="station1"></span></dt><dd id="split1"></dd></div>
+          <div><dt>Split 02 <span class="mono" id="station2"></span></dt><dd id="split2"></dd></div>
+          <div><dt id="position-label"></dt><dd id="position-time"></dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="replay-panel" class="screen" hidden>
+      <header>
+        <div class="mono"><i></i> Breakdown &nbsp; / &nbsp; <span id="replay-camera"></span></div>
+        <div id="replay-keys" class="mono"></div>
+        <button id="replay-results">← &nbsp; Results</button>
+      </header>
+      <div class="transport">
+        <div class="scrub mono">
+          <button id="toggle-play">Pause</button>
+          <span id="elapsed"></span>
+          <input id="timeline" type="range" min="0" max="1" step="0.01" aria-label="Replay position">
+          <span id="duration"></span>
+        </div>
+        <nav aria-label="Replay passes">
+          <button data-pass="regular"><small>1</small> Final</button>
+          <button data-pass="clay"><small>2</small> Clay</button>
+          <button data-pass="wireframe"><small>3</small> Wireframe</button>
+          <button data-pass="normals"><small>4</small> Normals</button>
+          <button data-pass="droplets"><small>5</small> Droplets</button>
+          <button data-pass="road"><small>6</small> Water film</button>
+          <button data-pass="orbit"><small>7</small> Chassis</button>
+        </nav>
+      </div>
+    </section>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

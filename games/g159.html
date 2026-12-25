@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nacre 2.0 · Live Signal-Flow &amp; 60fps Studio Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='.2' y1='.1' x2='.88' y2='1'%3E%3Cstop stop-color='%23aeffea'/%3E%3Cstop offset='1' stop-color='%2354c5b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23s)' stroke-linecap='round' stroke-width='2.8'%3E%3Cpath d='M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5'/%3E%3C/g%3E%3Ccircle fill='%23ffda9c' cx='25.5' cy='26' r='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Transport & Telemetry Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="nacreLogoGrad" x1=".2" y1=".1" x2=".88" y2="1">
+              <stop stop-color="#aeffea" />
+              <stop offset="1" stop-color="#54c5b0" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#nacreLogoGrad)" stroke-linecap="round" stroke-width="2.6">
+            <path d="M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5" />
+            <path d="M14 40C0 30 6 8 24 8c13 0 21 14 13 24-7 10-23 7-23-6 0-7 9-13 15-8" />
+          </g>
+          <circle fill="#ffda9c" cx="25.5" cy="26" r="3.8" />
+        </svg>
+        <div class="brand-title">
+          <strong>NACRE 2.0</strong>
+          <span>VISUAL ENGINE · 60FPS</span>
+        </div>
+      </div>
+
+      <div class="project-pill" title="已载入真实 .nacre 工程，支持点击打开本地 .nacre">
+        <span class="dot"></span>
+        <div class="project-meta">
+          <strong id="projTitle">潮汐邮局 · 音乐会版</strong>
+          <small id="projMeta">37 TRK · 1,611 NOTES · 3/4 · D minor</small>
+        </div>
+        <button id="btnLoadProject" class="sm" title="导入本地 .nacre 工程文件">载入 .nacre</button>
+        <input id="nacreFileInput" type="file" accept=".nacre,.json" />
+      </div>
+
+      <div class="transport">
+        <button id="btnPlay" class="primary" title="播放 / 暂停 (Space)">❚❚ 播放中</button>
+        <button id="btnRewind" title="回到小节 1">⏮</button>
+        <select id="sectionSelect" title="跳转乐段标记"></select>
+      </div>
+
+      <div class="lcd" aria-label="走带时钟">
+        <div class="lcd-cell">
+          <b id="lcdBar">01.1</b>
+          <small>BAR · BEAT</small>
+        </div>
+        <div class="lcd-cell">
+          <b id="lcdBpm">90.0</b>
+          <small>BPM · 3/4</small>
+        </div>
+        <div class="lcd-cell">
+          <b id="lcdChord">Dm9</b>
+          <small>CHORD</small>
+        </div>
+      </div>
+
+      <div class="seg-group" role="group" aria-label="信号源模式">
+        <button id="modeConcert" class="active" data-mode="concert" title="实时合成播放《潮汐邮局》总谱">音乐会总谱</button>
+        <button id="modeSweep" data-mode="sweep" title="粉噪 + 谐波扫频测试信号">测试扫频</button>
+        <button id="modeStereo" data-mode="stereo" title="宽声场 M/S 相位校准信号">宽声场测试</button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="telemetry-badges">
+        <button id="btnAudioLive" class="sm" title="点击解锁浏览器真实 Web Audio 实时音频监听">🔊 启用实听</button>
+        <span class="badge gold" id="badgePdc" title="Nacre Studio FX.vst3 48kHz 真实延迟补偿">PDC 43.3 ms</span>
+        <span class="badge mint" id="badgeFps"><i class="badge-led"></i><span id="fpsVal">60 FPS</span></span>
+      </div>
+    </header>
+
+    <!-- Main 3-Tier Penacony Visualizer Cockpit -->
+    <main class="workspace">
+      <!-- Tier 1: Bespoke-Style Live Signal-Flow Node Graph -->
+      <section class="panel" id="panelSignalFlow">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>LIVE SIGNAL-FLOW GRAPH</span>
+            <span class="tag">BESPOKE PATCH · PDC</span>
+          </div>
+          <span class="panel-hint">拖拽节点位置 · 拖拽 ●→○ 端口实时接线 · 双击节点静音 / 双击连线断开 · 滚轮调发送量</span>
+          <div class="panel-actions">
+            <button id="btnResetLayout" class="sm">重置布局</button>
+            <button id="btnResetPatch" class="sm">恢复默认路由</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="signalFlowCanvas" aria-label="实时信号流节点图"></canvas>
+        </div>
+      </section>
+
+      <!-- Tier 2: Spectrum Parametric EQ (Left) + Mastering Metering Dock (Right) -->
+      <div class="mid-row">
+        <!-- Spectrum-Overlay Parametric EQ -->
+        <section class="panel" id="panelSpectrumEq">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>SPECTRUM PARAMETRIC EQ</span>
+              <span class="tag gold">RBJ BIQUAD</span>
+            </div>
+            <div class="panel-actions">
+              <div class="seg-group" id="eqTypeGroup" title="切换当前选中频段的滤波器类型">
+                <button data-eqtype="bell" class="active">Bell</button>
+                <button data-eqtype="lowshelf">LS</button>
+                <button data-eqtype="highshelf">HS</button>
+                <button data-eqtype="highpass">HPF</button>
+                <button data-eqtype="lowpass">LPF</button>
+              </div>
+              <button id="btnEqPre" class="sm active" title="显示 EQ 前频谱">Pre</button>
+              <button id="btnEqPost" class="sm active" title="显示 EQ 后频谱">Post</button>
+              <button id="btnEqBypass" class="sm" title="全局 EQ 旁通对比">Bypass</button>
+              <button id="btnEqReset" class="sm" title="恢复音乐会母带 EQ 预设">重置</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="spectrumEqCanvas" aria-label="双频谱叠加参数均衡器"></canvas>
+          </div>
+        </section>
+
+        <!-- Mastering Metering Dock: Vectorscope + Phase + Rolling LUFS / Stereo Width -->
+        <section class="panel" id="panelMetering">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>MASTERING METERS</span>
+              <span class="tag lilac">VECTOR · PHASE · LUFS</span>
+            </div>
+            <div class="panel-actions">
+              <span class="panel-hint" id="meterModeTag">48 kHz · POST-LIMITER</span>
+            </div>
+          </div>
+          <div class="meter-grid">
+            <div class="meter-left">
+              <div class="canvas-wrap">
+                <canvas id="goniometerCanvas" aria-label="李萨如立体声矢量示波器"></canvas>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="phaseCanvas" aria-label="相位相关度表"></canvas>
+              </div>
+            </div>
+            <div class="meter-right">
+              <div class="canvas-wrap">
+                <canvas id="lufsCanvas" aria-label="短时响度与声场宽度滚动曲线"></canvas>
+              </div>
+              <div class="meter-strip">
+                <div class="stat-cell">
+                  <span>INT LUFS</span>
+                  <b class="mint" id="statIntLufs">-16.4</b>
+                </div>
+                <div class="stat-cell">
+                  <span>TRUE PEAK</span>
+                  <b class="gold" id="statPeak">-1.8 dB</b>
+                </div>
+                <div class="stat-cell">
+                  <span>MAX PDC</span>
+                  <b id="statPdc">43.3 ms</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tier 3: Glowing Multi-Track Stage Piano-Roll -->
+      <section class="panel" id="panelPianoRoll">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span>STAGE PIANO-ROLL</span>
+            <span class="tag">37 TRACKS · 1,611 NOTES</span>
+          </div>
+          <div class="family-chips" id="familyChips">
+            <span class="chip"><i style="background:#ecae80"></i>弦乐</span>
+            <span class="chip"><i style="background:#75cfbe"></i>木管</span>
+            <span class="chip"><i style="background:#ac9bec"></i>键盘</span>
+            <span class="chip"><i style="background:#8dbbff"></i>竖琴</span>
+            <span class="chip"><i style="background:#e4bc61"></i>铜管</span>
+            <span class="chip"><i style="background:#df8395"></i>打击/色彩</span>
+            <span class="chip"><i style="background:#c89be2"></i>女声</span>
+          </div>
+          <div class="panel-actions">
+            <span class="panel-hint">点击舞台任意位置跳转小节</span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="pianoRollCanvas" aria-label="多轨发光舞台钢琴卷帘"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./demo_app.js"></script>
+</body>
+</html>

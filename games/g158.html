@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nacre 2.0 · AI-Agent MCP &amp; Psychoacoustic Telemetry Cockpit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='.2' y1='.1' x2='.88' y2='1'%3E%3Cstop stop-color='%23aeffea'/%3E%3Cstop offset='1' stop-color='%2354c5b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23s)' stroke-linecap='round' stroke-width='2.8'%3E%3Cpath d='M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5'/%3E%3C/g%3E%3Ccircle fill='%23ffda9c' cx='25.5' cy='26' r='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./cockpit_styles.css" />
+</head>
+<body>
+  <div class="cockpit-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="nacreAiGrad" x1=".2" y1=".1" x2=".88" y2="1">
+              <stop stop-color="#aeffea" />
+              <stop offset="1" stop-color="#54c5b0" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#nacreAiGrad)" stroke-linecap="round" stroke-width="2.6">
+            <path d="M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5" />
+            <path d="M14 40C0 30 6 8 24 8c13 0 21 14 13 24-7 10-23 7-23-6 0-7 9-13 15-8" />
+          </g>
+          <circle fill="#ffda9c" cx="25.5" cy="26" r="3.8" />
+        </svg>
+        <div class="brand-title">
+          <strong>NACRE 2.0</strong>
+          <span>AI MCP COCKPIT · DEMO</span>
+        </div>
+      </div>
+
+      <div class="seg-group" role="group" aria-label="A/B 母带分支对比">
+        <button id="btnBranchA" class="active" data-branch="A">A · Studio (潮汐邮局)</button>
+        <button id="btnBranchB" class="b-branch" data-branch="B">B · Concert (无中生有 v11)</button>
+      </div>
+
+      <span class="badge gold" id="badgeActiveBar">BAR 06 · Dm7/C</span>
+      <button id="btnAutoScan" class="sm" title="自动扫描 64 小节色度与 M/S 频谱">▶ 自动扫描</button>
+
+      <div class="spacer"></div>
+
+      <span class="badge lilac">MCP 2025-11-25</span>
+      <span class="badge mint">73/73 PYTEST</span>
+      <span class="badge">o200k_base</span>
+      <span class="badge mint"><i class="badge-led"></i><span id="fpsVal">60 FPS</span></span>
+    </header>
+
+    <!-- Psychoacoustic Master Telemetry Strip -->
+    <section class="master-strip" aria-label="心理声学母带遥测条">
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">INTEGRATED LUFS-I</span>
+          <span class="metric-sub" id="mLufsTarget">TGT -16.4</span>
+        </div>
+        <div class="metric-val-row">
+          <b class="metric-val mint" id="mLufsVal">-16.40</b>
+          <span class="badge mint" id="mLufsDelta">+0.00 dB</span>
+        </div>
+        <div class="mini-rail"><i id="mLufsRail" style="width:68%"></i></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">16× TRUE PEAK</span>
+          <span class="metric-sub">FIR OVERSAMPLE</span>
+        </div>
+        <div class="metric-val-row">
+          <b class="metric-val gold" id="mPeakVal">-2.09 dBTP</b>
+          <span class="metric-sub" id="mPeakSafe">0 CLIPS</span>
+        </div>
+        <div class="mini-rail"><i class="gold" id="mPeakRail" style="width:78%"></i></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">&lt;90 HZ MONO CORR</span>
+          <span class="metric-sub">SUB PHASE SAFE</span>
+        </div>
+        <div class="metric-val-row">
+          <b class="metric-val mint" id="mCorrVal">+0.848</b>
+          <span class="metric-sub" id="mCorrStatus">MONO TIGHT</span>
+        </div>
+        <div class="mini-rail"><i id="mCorrRail" style="width:85%"></i></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">STEREO WIDTH (S/M)</span>
+          <span class="metric-sub" id="mSmRatio">-5.4 dB</span>
+        </div>
+        <div class="metric-val-row">
+          <b class="metric-val lilac" id="mWidthVal">46.2%</b>
+          <span class="metric-sub" id="mBranchTag">A · Studio</span>
+        </div>
+        <div class="mini-rail"><i class="lilac" id="mWidthRail" style="width:46%"></i></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">HARMONY AUDIT · score_engraver</span>
+          <span class="metric-sub" id="mHarmBreakdown">18 warn · 113 rev · 188 ctx</span>
+        </div>
+        <div class="metric-val-row">
+          <b class="metric-val amber" id="mHarmCount">319</b>
+          <span class="badge amber" id="mBarClashCallout">b6: minor_second [E4,F4]</span>
+        </div>
+        <div class="mini-rail"><i class="gold" id="mHarmRail" style="width:62%"></i></div>
+      </div>
+    </section>
+
+    <!-- Main 2x2 Penacony Cockpit -->
+    <main class="main-grid">
+      <!-- Left Column: Token Density + Diff Inspector & apply_dsl_patch Sandbox -->
+      <div class="col-stack col-left">
+        <!-- Panel 1: Token Density & Nacre-DSL Diff Inspector -->
+        <section class="panel" id="panelTokenDiff">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>TOKEN DENSITY &amp; NACRE-DSL INSPECTOR</span>
+              <span class="tag gold">LOSSLESS SHA-256</span>
+            </div>
+            <div class="panel-actions">
+              <span class="badge" id="benchUriBadge">nacre://project/tracks/tide_hp/bars/6-10</span>
+            </div>
+          </div>
+
+          <div class="bench-bar-wrap">
+            <div class="bench-top-row">
+              <div class="seg-group bench-pills" id="benchGroup"></div>
+              <span class="ratio-hero" id="benchRatio">5.37× COMPRESSION</span>
+            </div>
+            <div class="bench-summary">
+              <span id="benchStats">潮汐邮局 · 音乐会版 · 37 trk · 1,611 notes · 4 riffs</span>
+            </div>
+            <div class="token-bars">
+              <span>RAW JSON</span>
+              <div class="bar-track"><div class="bar-fill-raw" id="barRaw" style="width:100%"></div></div>
+              <span id="tokRawLabel" style="text-align:right;color:#9eb0c4">28,997 tok</span>
+            </div>
+            <div class="token-bars">
+              <span style="color:var(--accent)">NACRE-DSL</span>
+              <div class="bar-track"><div class="bar-fill-ndsl" id="barNdsl" style="width:18.6%"></div></div>
+              <span id="tokNdslLabel" style="text-align:right;color:var(--accent)">5,403 tok</span>
+            </div>
+          </div>
+
+          <div class="code-split">
+            <div class="code-pane">
+              <div class="code-pane-head">
+                <span>RAW .nacre JSON</span>
+                <span id="rawByteBadge">53.8 KiB</span>
+              </div>
+              <pre id="rawCodePre"></pre>
+            </div>
+            <div class="code-pane">
+              <div class="code-pane-head">
+                <span style="color:var(--accent)">NACRE-DSL (.ndsl)</span>
+                <span id="ndslByteBadge" style="color:var(--gold)">30.1 KiB · host_equal=true</span>
+              </div>
+              <pre id="ndslCodePre"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Interactive apply_dsl_patch Transaction Sandbox -->
+        <section class="panel" id="panelTxSandbox">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>APPLY_DSL_PATCH TRANSACTION SANDBOX</span>
+              <span class="tag" id="txStateBadge">IDLE · REV 15</span>
+            </div>
+            <div class="panel-actions">
+              <button id="btnBeginTx" class="sm">1. begin_tx</button>
+              <button id="btnApplyPatch" class="sm gold">2. apply_dsl_patch</button>
+              <button id="btnCommitTx" class="sm primary" disabled>3. commit</button>
+              <button id="btnRollbackTx" class="sm danger" disabled>rollback</button>
+            </div>
+          </div>
+
+          <div class="tx-controls">
+            <span style="font:600 9.5px var(--mono);color:var(--muted)">PATCH:</span>
+            <select id="patchPresetSelect" aria-label="选择 DSL 补丁预设"></select>
+            <span class="badge mint" id="txPreviewDelta">Air +1.8 dB · Clashes −2</span>
+          </div>
+
+          <div class="diff-view" id="diffView"></div>
+
+          <div class="tx-foot">
+            <span id="txStatusMsg">点击 begin_tx → apply_dsl_patch 实时预览 M/S 与响度变化，再 commit 或 rollback</span>
+            <span id="txRevInfo">copy-on-write · 0 host side-effects</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: 6-Band M/S + 12-Bin Chroma (60fps Canvas) & Live MCP JSON-RPC Trace -->
+      <div class="col-stack col-right">
+        <!-- Panel 3: 6-Band M/S Spectral + 12-Bin Per-Bar Chroma Heatmap -->
+        <section class="panel" id="panelSpectralChroma">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>6-BAND M/S SPECTRAL &amp; 12-BIN CHROMA HEATMAP</span>
+              <span class="tag lilac">60FPS CANVAS2D</span>
+            </div>
+            <div class="panel-actions">
+              <span class="badge" id="chromaBranchBadge">64 BARS · REAL ENGINE RENDER</span>
+            </div>
+          </div>
+          <div class="viz-dual">
+            <div class="canvas-wrap">
+              <canvas id="spectralMsCanvas" aria-label="六频段中侧参考对比实时频谱"></canvas>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="chromaHeatmapCanvas" aria-label="64小节十二音色度热图与和声冲突标尺"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 4: Live MCP JSON-RPC 2.0 Tool Trace -->
+        <section class="panel" id="panelMcpTrace">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>LIVE MCP JSON-RPC 2.0 TOOL TRACE</span>
+              <span class="tag">14 TOOLS · 5 RESOURCES</span>
+            </div>
+            <div class="panel-actions">
+              <span class="badge gold" id="mcpTotalsBadge">6 turns · 1,572 tok · 455.4 ms</span>
+            </div>
+          </div>
+          <div class="mcp-split">
+            <div class="mcp-list" id="mcpList" role="listbox" aria-label="MCP 工具调用时间线"></div>
+            <div class="mcp-detail">
+              <div class="code-pane-head">
+                <span id="mcpDetailTitle">JSON-RPC 2.0 PAYLOAD</span>
+                <span id="mcpDetailMeta" style="color:var(--accent)">OK</span>
+              </div>
+              <pre id="mcpDetailPre"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./ai_cockpit.js"></script>
+</body>
+</html>

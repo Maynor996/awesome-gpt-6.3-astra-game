@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nacre 2.3.0 — 25-Subsystem Architecture &amp; Offline Test Ledger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='.2' y1='.1' x2='.88' y2='1'%3E%3Cstop stop-color='%23aeffea'/%3E%3Cstop offset='1' stop-color='%2354c5b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23s)' stroke-linecap='round' stroke-width='3'%3E%3Cpath d='M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5'/%3E%3C/g%3E%3Ccircle fill='%23ffda9c' cx='25.5' cy='26' r='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="nacreSpiralGrad" x1=".2" y1=".1" x2=".88" y2="1">
+              <stop stop-color="#aeffea"/>
+              <stop offset="1" stop-color="#54c5b0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#nacreSpiralGrad)" stroke-linecap="round" stroke-width="2.6">
+            <path d="M9 37C-3 24 8 4 25 4c17 0 23 18 16 29-6 10-21 12-28 1-5-8-1-22 11-22 11 0 16 12 9 19-4 5-15 4-15-4 0-6 7-9 10-5"/>
+            <path d="M14 40C0 30 6 8 24 8c13 0 21 14 13 24-7 10-23 7-23-6 0-7 9-13 15-8"/>
+          </g>
+          <circle fill="#ffda9c" cx="25.5" cy="26" r="3.8"/>
+        </svg>
+        <div class="brand-text">
+          <strong>Nacre 2.3.0</strong>
+          <span>25-Subsystem Reference</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#architecture">25 Modules</a>
+        <a href="#coverage">Scope &amp; Limits</a>
+        <a href="#benchmarks">Local Benchmarks</a>
+        <a href="#interop">4-Score Interop</a>
+        <a href="#dsl">Nacre-DSL</a>
+        <a href="#verification">Test Ledger</a>
+        <a href="#roadmap">Open Limits</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="../visual_engine/index.html">
+          <span>Visualizer Demo</span>
+        </a>
+        <a class="btn btn-gold btn-sm" href="../README.md">
+          <span>Repository README</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            <span>OFFLINE SNAPSHOT 2026-12-19 · NACRE 2.3.0 · 25 SUBSYSTEMS · LOCAL DEV BENCHMARKS</span>
+          </div>
+          <h1>
+            Nacre 2.3.0: <span class="grad">Modular Workstation Architecture</span> &amp; Offline Test Ledger
+          </h1>
+          <p class="hero-lead">
+            Technical reference covering <strong>25 modular Python, C++17, and Canvas2D subsystems</strong> included in the repository:
+            C++17 AVX2 DSP kernels (offline 10 s stereo benchmarks, <code>0/414</code> GDB heap hits), out-of-process CLAP/VST3 sandbox,
+            local VST3/SFZ catalog tooling, linear-phase FIR mastering, SVG engraving, DAW project Git VCS, 3rd-order Ambisonics,
+            MPE/Scala MIDI, and <strong>4 standalone offline HTML5 UI demos</strong>.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#architecture">Inspect All 25 Modules &rarr;</a>
+            <a class="btn btn-gold" href="#benchmarks">Local C++17 / DSP Benchmarks</a>
+            <a class="btn" href="#coverage">Verification Scope &amp; Unverified Items</a>
+          </div>
+        </div>
+
+        <aside class="score-hero-card" aria-label="Verification Scope Summary">
+          <div class="score-hero-head">
+            <span>Verification Scope</span>
+            <span class="pill pill-teal">Offline Checks Only</span>
+          </div>
+          <div class="score-compare">
+            <div class="score-box">
+              <span class="label">Automated Checks</span>
+              <div class="num">25</div>
+              <div class="sub">Modules · Offline unit &amp; CLI</div>
+            </div>
+            <div class="score-arrow">&rarr;</div>
+            <div class="score-box featured">
+              <span class="label">Manual DAW / HW</span>
+              <div class="num">Pending</div>
+              <div class="sub">GUI playback &amp; listening unverified</div>
+            </div>
+          </div>
+          <p class="honest-note">
+            <strong>Scope disclosure:</strong> Metrics on this page come from offline unit tests, format/XSD round-trips, and headless Chromium runs
+            recorded on a single Windows x64 dev machine (Ryzen 7 7745HX, 2026-12-19). They do <strong>not</strong> verify manual GUI playback in external DAWs
+            (FL Studio, Bitwig, Ardour, REAPER), physical audio-cable loopback, subjective listening quality, or parity with mature commercial/open-source DAWs.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Direct Launchers for 4 Standalone Offline Visual Demos + Notation Report -->
+      <div class="suite-launch-grid" aria-label="Launch standalone offline demos and reports">
+        <a class="suite-card" style="--suite-col: var(--teal)" href="../visual_engine/index.html">
+          <div class="sc-top"><span>DEMO 01</span><span>Headless · 59–79 FPS</span></div>
+          <strong>Studio Visualizer Demo &rarr;</strong>
+          <span class="sc-desc">Draggable Signal-Flow DAG, dual-FFT RBJ biquad EQ, Lissajous goniometer, LUFS &amp; Stage Piano-Roll.</span>
+        </a>
+        <a class="suite-card" style="--suite-col: var(--gold)" href="../visual_engine/editor_next/editor_demo.html">
+          <div class="sc-top"><span>DEMO 02</span><span>Headless · 228 FPS</span></div>
+          <strong>Multi-Track Chord Editor &rarr;</strong>
+          <span class="sc-desc">Global Chord Track, linked ghost aliases, Strumizer, Ctrl+K fuzzy palette &amp; branching undo DAG.</span>
+        </a>
+        <a class="suite-card" style="--suite-col: var(--lilac)" href="../visual_engine/ai_cockpit/ai_cockpit.html">
+          <div class="sc-top"><span>DEMO 03</span><span>Static Fixture Demo</span></div>
+          <strong>AI MCP Cockpit Demo &rarr;</strong>
+          <span class="sc-desc">Offline fixture viewer for MCP 2025-11-25 JSON-RPC trace, tx rollback sandbox &amp; 64-bar chroma scrubber.</span>
+        </a>
+        <a class="suite-card" style="--suite-col: var(--sky)" href="../visual_engine/mixer_console/mixer_console.html">
+          <div class="sc-top"><span>DEMO 04</span><span>Standalone UI Demo</span></div>
+          <strong>21-Strip Mixer Demo &rarr;</strong>
+          <span class="sc-desc">Simulated 21-strip console recall, 3-Aux routing preview, Schema-2 comping lanes &amp; Bezier curves.</span>
+        </a>
+        <a class="suite-card" style="--suite-col: var(--emerald)" href="../notation_pro/NOTATION_PRO_REPORT.md">
+          <div class="sc-top"><span>REPORT 05</span><span>85 Tests · 0 BBox Err</span></div>
+          <strong>SVG Engraving Report &rarr;</strong>
+          <span class="sc-desc">Symbolic reduction &amp; SVG engraver report (Piano, Lead, TAB, Percussion; physical print not yet tested).</span>
+        </a>
+      </div>
+
+      <!-- 6 Measured Local Snapshot KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi" style="--kpi-color: var(--teal)">
+          <div class="k-val">25</div>
+          <div class="k-label">Repository Subsystems</div>
+          <div class="k-sub">3,993 local dev tests (2026-12-19 snapshot)</div>
+        </div>
+        <div class="kpi" style="--kpi-color: var(--sky)">
+          <div class="k-val">67–535x</div>
+          <div class="k-label">C++17 AVX2 Offline Speed</div>
+          <div class="k-sub">10 s stereo memory bench · 0/414 GDB allocs</div>
+        </div>
+        <div class="kpi" style="--kpi-color: var(--emerald)">
+          <div class="k-val">27 Fixed</div>
+          <div class="k-label">Internal Audit R1 Items</div>
+          <div class="k-sub">Logged bugs resolved in offline regressions</div>
+        </div>
+        <div class="kpi" style="--kpi-color: var(--gold)">
+          <div class="k-val">4,680</div>
+          <div class="k-label">Dev-Machine Patch Index</div>
+          <div class="k-sub">14 local VST3s + 616 SFZ (assets not bundled)</div>
+        </div>
+        <div class="kpi" style="--kpi-color: var(--lilac)">
+          <div class="k-val">1.16e-14 dB</div>
+          <div class="k-label">FIR Crossover Ripple</div>
+          <div class="k-sub">Offline float64 math · 0 listening tests yet</div>
+        </div>
+        <div class="kpi" style="--kpi-color: var(--rose)">
+          <div class="k-val">0.97 us</div>
+          <div class="k-label">CLAP Sandbox IPC Mean</div>
+          <div class="k-sub">128-smp loopback bench · 25.9 ms SIGSEGV respawn</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive 25-Subsystem Clickable Architecture Diagram -->
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 · 25-Subsystem Module Map</div>
+          <h2>Interactive 25-Module Architecture &amp; Manifest Inspector</h2>
+          <p>Click any module across the 5 layers to inspect its file paths, offline test counts, local benchmark measurements, and explicit verification boundaries.</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-sm btn-primary" href="../visual_engine/index.html">Visualizer &rarr;</a>
+          <a class="btn btn-sm btn-gold" href="../visual_engine/editor_next/editor_demo.html">Editor &rarr;</a>
+          <a class="btn btn-sm" href="../visual_engine/ai_cockpit/ai_cockpit.html">AI Cockpit &rarr;</a>
+          <a class="btn btn-sm" href="../visual_engine/mixer_console/mixer_console.html">Mixer Demo &rarr;</a>
+          <a class="btn btn-sm" href="../notation_pro/NOTATION_PRO_REPORT.md">SVG Report &rarr;</a>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-svg-wrap">
+          <div class="arch-toolbar">
+            <div class="arch-legend">
+              <span><i style="background:#94e6cf"></i>Layer 1 · AI, Transcribe, Audit &amp; SDK</span>
+              <span><i style="background:#f4c57f"></i>Layer 2 · Schema v2, Interop, Git VCS &amp; SVG</span>
+              <span><i style="background:#6ee7b7"></i>Layer 3 · FL, MPE/Scala, Session, Recorder &amp; 2K60</span>
+              <span><i style="background:#b5a0f6"></i>Layer 4 · 4x Offline HTML5 Demos + Host Core</span>
+              <span><i style="background:#73b8e7"></i>Layer 5 · AVX2 DSP, CLAP/RT, Synth, Spatial &amp; Mastering</span>
+            </div>
+          </div>
+          <svg id="archSvg" class="arch-svg" viewBox="0 0 980 622" role="img" aria-label="Nacre 2.3.0 25-Subsystem Interactive Architecture Diagram"></svg>
+        </div>
+
+        <aside id="archInspector" class="inspector" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Verification Coverage & External DAW Interop Reference -->
+    <section id="coverage" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 · Verification Scope Transparency</div>
+          <h2>What Has Been Tested Offline vs. What Remains Unverified</h2>
+          <p>Rather than assigning subjective ratings against mature DAWs, this section tracks Nacre&rsquo;s own verification coverage across 4 concrete stages: <strong>Offline Unit/Math</strong>, <strong>Format/XSD Round-Trip</strong>, <strong>Headless UI/CLI</strong>, and <strong>Manual DAW GUI / Hardware Listening</strong> (explicitly low/pending).</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Verification Coverage by Architectural Layer (0–100% Scope Checklist)</h3>
+            <div class="panel-sub">Click layer pills to toggle radar overlay · Switch dimensions to inspect verified vs. unverified stages</div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Select coverage dimension">
+            <button type="button" class="tab-btn active" data-parity-metric="overall">Mean Scope</button>
+            <button type="button" class="tab-btn" data-parity-metric="unit">Offline Unit/Math</button>
+            <button type="button" class="tab-btn" data-parity-metric="roundtrip">Format / XSD</button>
+            <button type="button" class="tab-btn" data-parity-metric="headless">Headless UI/CLI</button>
+            <button type="button" class="tab-btn" data-parity-metric="guiHw">DAW GUI / HW</button>
+          </div>
+        </div>
+
+        <div id="dawChips" class="chip-row" aria-label="Toggle layers on radar chart"></div>
+
+        <div class="parity-grid">
+          <div class="canvas-box">
+            <canvas id="parityRadar"></canvas>
+          </div>
+          <div class="canvas-box">
+            <canvas id="parityBars"></canvas>
+            <div id="parityTooltip" class="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nacre Layer / Scope</th>
+                <th class="num">Unit/Math</th>
+                <th class="num">Format/XSD</th>
+                <th class="num">Headless</th>
+                <th class="num">DAW GUI / HW</th>
+                <th class="num">Tests</th>
+                <th>Verified Basis &amp; Explicit Unverified Gaps</th>
+              </tr>
+            </thead>
+            <tbody id="parityTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Local Hardware Benchmarks -->
+    <section id="benchmarks" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 · Measured Local CPU &amp; DSP Benchmarks</div>
+          <h2>Offline C++17 AVX2 Throughput, CLAP/VST3 Sandbox &amp; DSP Measurements</h2>
+          <p>Local memory-buffer measurements on AMD Ryzen 7 7745HX (48 kHz stereo, Windows x64) from <code>native_dsp_pro/READY_NATIVE_DSP_PRO.json</code>, <code>plugin_host/READY_PLUGIN_HOST.json</code>, <code>native_audio/READY_NATIVE_AUDIO_V2.json</code>, <code>live_fx/REPORT.md</code> &amp; <code>mastering_suite/READY_MASTERING_SUITE.json</code>. Hardware audio-interface round-trip latency and subjective listening are not included in these timings.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Benchmark suites">
+          <button type="button" class="tab-btn active" data-bench-tab="nativeAvx2">C++17 AVX2 (Offline)</button>
+          <button type="button" class="tab-btn" data-bench-tab="vst3">VST3 FX v2.1 (-57.5%)</button>
+          <button type="button" class="tab-btn" data-bench-tab="nativeDag">MT Graph &amp; CLAP IPC</button>
+          <button type="button" class="tab-btn" data-bench-tab="dspRack">Warp, Mastering &amp; Schema v2</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="benchTitle" class="panel-title"></h3>
+            <div id="benchSub" class="panel-sub"></div>
+          </div>
+        </div>
+
+        <div class="bench-grid">
+          <div class="canvas-box tall">
+            <canvas id="benchCanvas"></canvas>
+          </div>
+          <div id="benchNotes" class="bench-notes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 4-Score Cross-Format Interop & Token Footprint -->
+    <section id="interop" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 · 4-Score Offline Interop &amp; Token Footprint</div>
+          <h2>25,550-Note Offline Format Round-Trip Matrix (<code>o200k_base</code>)</h2>
+          <p>Measured offline across 4 local test scores (137 tracks, 374 bars, 25,550 notes): note/event round-trip checks across NDSL, Bitwig <code>.dawproject</code> XSD, FLP 20 binary parser &amp; W3C MusicXML 4.0 XSD. Note: third-party DAW GUI open/play/resave and audio timbre parity are <strong>not</strong> covered by these codec tests.</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-sm btn-primary" href="../studio_next/NACRE_2_0_ARCHITECTURE.md">DAWproject Limits &rarr;</a>
+          <a class="btn btn-sm" href="../fl_bridge/FL_BRIDGE_REPORT.md">FL Bridge Report</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Log-Scale <code>o200k_base</code> Token Footprint Across 5 Representations</h3>
+            <div class="panel-sub">Scoped MCP 8-bar (472–2,571 tok) &amp; NDSL auto (5.46x vs JSON · 6.93x vs DAWproject · 24.72x vs MusicXML 4.0) vs 128k context reference line</div>
+          </div>
+          <span class="pill pill-teal">Offline Codec / XSD Verified</span>
+        </div>
+
+        <div class="canvas-box tall">
+          <canvas id="interopCanvas"></canvas>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test Score</th>
+                <th class="num">Raw JSON</th>
+                <th class="num">NDSL Auto</th>
+                <th class="num">MCP 8-Bar</th>
+                <th class="num">.dawproject</th>
+                <th class="num">MusicXML 4.0</th>
+                <th class="num">NDSL Ratios</th>
+                <th>Offline Codec / XSD Checks</th>
+              </tr>
+            </thead>
+            <tbody id="interopTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Nacre-DSL vs Raw JSON Token-Footprint Workbench -->
+    <section id="dsl" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 · Nacre-DSL Token Footprint</div>
+          <h2>Nacre-DSL vs. Raw JSON Token Comparison</h2>
+          <p>Measured with <code>tiktoken o200k_base</code> across 4 local test projects. Canonical project dictionary round-trip verified offline (<code>host_equal=true</code>); compression depends on repetition and quantization characteristics of each score.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Nacre-DSL benchmark projects">
+          <button type="button" class="tab-btn active" data-dsl-scenario="chasing_wind">唯有追赶风的方向 (8.45x)</button>
+          <button type="button" class="tab-btn" data-dsl-scenario="tide">潮汐邮局 (5.37x)</button>
+          <button type="button" class="tab-btn" data-dsl-scenario="ex_nihilo">Ex Nihilo (12.3k)</button>
+          <button type="button" class="tab-btn" data-dsl-scenario="hope_v21">希望有羽毛 (52 trk)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Token &amp; Context Size Comparison</h3>
+            <div id="dslMeta" class="panel-sub"></div>
+          </div>
+        </div>
+
+        <div id="dslMeters" class="dsl-summary-bar"></div>
+
+        <div class="code-compare">
+          <div class="code-pane">
+            <div class="code-pane-head">
+              <span>Nacre-DSL v1 (.ndsl) + Scoped MCP</span>
+              <span id="dslBadge" class="pill pill-teal"></span>
+            </div>
+            <pre id="dslCodeOut"></pre>
+          </div>
+          <div class="code-pane">
+            <div class="code-pane-head">
+              <span>Raw Uncompressed .nacre JSON</span>
+              <span id="jsonBadge" class="pill pill-rose"></span>
+            </div>
+            <pre id="jsonCodeOut"></pre>
+          </div>
+        </div>
+
+        <div class="mcp-strip" aria-label="MCP 2025-11-25 workflow">
+          <div class="mcp-step">
+            <div class="step-idx">STEP 01</div>
+            <div class="step-fn">resources/read</div>
+            <div class="step-desc">Read scoped bars &amp; track (472–2,571 tok in &lt;0.7 ms)</div>
+          </div>
+          <div class="mcp-step">
+            <div class="step-idx">STEP 02</div>
+            <div class="step-fn">branch_ab</div>
+            <div class="step-desc">Fork isolated A/B sandbox branch</div>
+          </div>
+          <div class="mcp-step">
+            <div class="step-idx">STEP 03</div>
+            <div class="step-fn">apply_dsl_patch</div>
+            <div class="step-desc">Symbolic edit, strum, transpose, curve</div>
+          </div>
+          <div class="mcp-step">
+            <div class="step-idx">STEP 04</div>
+            <div class="step-fn">render_and_measure</div>
+            <div class="step-desc">LUFS-I, 16x dBTP, M/S, chroma, clash</div>
+          </div>
+          <div class="mcp-step">
+            <div class="step-idx">STEP 05</div>
+            <div class="step-fn">diff_summary</div>
+            <div class="step-desc">Verify exact note &amp; telemetry delta</div>
+          </div>
+          <div class="mcp-step">
+            <div class="step-idx">STEP 06</div>
+            <div class="step-fn">commit / rollback</div>
+            <div class="step-desc">Atomic transaction or undo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Verification Ledger (31 Local Dev Suites) -->
+    <section id="verification" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">06 · Offline Automated Test Ledger</div>
+          <h2>31-Suite Local Dev Test Snapshot (2026-12-19)</h2>
+          <p>Recorded from local dev-environment <code>READY_*.json</code> manifests (where optional local soundbanks, VST3 plugins, and private QA fixtures were installed). In a fresh public checkout without third-party assets, run <code>python -B -m tools.audit_public</code> and <code>python -B -m pytest -q</code> to verify public data and portable suites.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter test suites">
+          <button type="button" class="tab-btn active" data-test-filter="all">All (31)</button>
+          <button type="button" class="tab-btn" data-test-filter="pillar 1">AI (4)</button>
+          <button type="button" class="tab-btn" data-test-filter="pillar 2">Edit/VCS/MPE (9)</button>
+          <button type="button" class="tab-btn" data-test-filter="pillar 3">Visual/SVG (3)</button>
+          <button type="button" class="tab-btn" data-test-filter="pillar 4">RT/AVX2/DSP (11)</button>
+          <button type="button" class="tab-btn" data-test-filter="qa">QA / Host (4)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem / Suite</th>
+              <th>Group</th>
+              <th class="num">Passed</th>
+              <th>Snapshot</th>
+              <th>Recorded Offline Scope</th>
+            </tr>
+          </thead>
+          <tbody id="testMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Honest Status & Open Limitations -->
+    <section id="roadmap" class="section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">07 · Known Limitations &amp; Unverified Items</div>
+          <h2>Verified Offline Scope vs. Pending Real-World Validation</h2>
+          <p>Explicit boundary list distinguishing what automated offline scripts actually checked from what still requires manual DAW testing, physical audio hardware, or human listening.</p>
+        </div>
+      </div>
+      <div id="roadmapGrid" class="roadmap-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Nacre 2.3.0 Architecture &amp; Offline Test Ledger</strong> · Zero-CDN Offline Reference in <code>docs_2_0/</code>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="../visual_engine/index.html">Visualizer Demo</a>
+        <a href="../visual_engine/editor_next/editor_demo.html">Multi-Track Editor</a>
+        <a href="../visual_engine/ai_cockpit/ai_cockpit.html">AI Cockpit Demo</a>
+        <a href="../visual_engine/mixer_console/mixer_console.html">Mixer Demo</a>
+        <a href="../notation_pro/NOTATION_PRO_REPORT.md">SVG Score Report</a>
+        <a href="../docs/FL-Studio.md">FL Studio Limits</a>
+        <a href="../README.md">README</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./portal_data.js"></script>
+  <script src="./portal_app.js"></script>
+</body>
+</html>
